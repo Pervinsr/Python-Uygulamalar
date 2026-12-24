@@ -5,53 +5,42 @@ Created on Wed Mar 25 19:05:56 2020
 @author: pervi
 """
 
+def ucgen_turu(a, b, c):
+    """Kenar uzunluklarına göre üçgenin türünü döndürür."""
+    # Üçgen eşitsizliği: iki kenarın toplamı üçüncü kenardan büyük olmalı.
+    if a + b <= c or a + c <= b or b + c <= a:
+        return "Üçgen belirtmiyor"
+    if a == b == c:
+        return "Eşkenar üçgen"
+    # Hangi iki kenarın eşit olduğu fark etmez.
+    if a == b or a == c or b == c:
+        return "İkizkenar üçgen"
+    return "Çeşitkenar üçgen"
 
 
-def geometri(sekil):
-   if len(sekil)==3:
-        a=sekil[0]
-        b=sekil[1]
-        c=sekil[2]
-        if (a+b)>c and (a+c)>b and (b+c)>a:
-            if(a==b) and (a==c) and(b==c):
-                print("EŞKENAR ÜCGEN")
-            elif(a==b) and (a==c):
-                print("İkizkenar ücgen")
+def dortgen_turu(a, b, c, d):
+    """Sırayla verilen kenarlara göre dörtgenin olası türünü döndürür."""
+    # Yalnızca kenar uzunluğu açıları göstermez. Bu yüzden kare ile eşkenar
+    # dörtgen veya dikdörtgen ile paralelkenar birbirinden ayırt edilemez.
+    if a == b == c == d:
+        return "Kare veya eşkenar dörtgen"
+    if a == c and b == d:
+        return "Dikdörtgen veya paralelkenar"
+    return "Diğer dörtgen"
+
+
+def kenarlari_al(isimler):
+    return [int(input(f"{isim}: ")) for isim in isimler]
+
+
+if __name__ == "__main__":
+    while True:
+        kenar_sayisi = int(input("Kenar sayısı (3 veya 4, çıkış için 0): "))
+        if kenar_sayisi == 0:
+            break
+        if kenar_sayisi == 3:
+            print(ucgen_turu(*kenarlari_al("abc")))
+        elif kenar_sayisi == 4:
+            print(dortgen_turu(*kenarlari_al("abcd")))
         else:
-            print("ÜCGEN BELİRTMİYOR")
-            
-   elif len(sekil)==4:
-        a=sekil[0]
-        b=sekil[1]
-        c=sekil[2]
-        d=sekil[3]
-        
-        if(a==b)and (a==b) and(a==c)and(a==d):
-            print("Kare")
-        elif(a==c)and  (b==d):
-            print("DİKDÖRTGEN")
-        else:
-            print("NORMAL DÖRTGEN")
-            
-   else:
-         print("Herhangi bir şekil değildir.")
-         
-while (True):
-     eleman_sayisi=int(input("eleman sayısı giriniz: " ))
-     if(eleman_sayisi==3):
-        a=int(input("a:"))
-        b=int(input("b:"))
-        c=int(input("c:"))
-        geometri([a,b,c])
-     elif(eleman_sayisi==4):
-          a=int(input("a:"))
-          b=int(input("b:"))
-          c=int(input("c:"))
-          d=int(input("c:"))
-          geometri([a,b,c,d])
-     else:
-         print("LÜTFEN TEKRAR DENEYİNİZ")
-         
-         
-         
-         
+            print("Lütfen tekrar deneyiniz.")

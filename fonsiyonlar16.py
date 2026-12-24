@@ -4,38 +4,19 @@ Created on Wed Mar 25 12:41:55 2020
 
 @author: pervi
 """
-"""
-def merhaba():
-    print("merhaba dünya")
-    
-merhaba()
 
-"""
-
-
-def factoriel(numara):
-    faktoriyel=1
-    for i in range(1,numara+1):  
-        faktoriyel*=i    #burada faktöriyeli hesaplattım.
-    print("faktöriyeel",faktoriyel)   #burada ekrana yazılmasını sağladık.
-        
-        
-sayi=int(input("sayı giriniz: "))
-factoriel(sayi)  # fonksiyonu cagırdım bu şekilde ve faktoriyeli basacaktıt.
-
-factoriel(2)  #bu şekildede yazabilirim kllanıcı girmeden
-factoriel(3)
-factoriel(4)
-factoriel(5)
+def faktoriyel_yazdir(sayi):
+    """Faktöriyeli hesaplayıp ekrana yazar, değer döndürmez."""
+    sonuc = 1
+    for i in range(1, sayi + 1):
+        sonuc *= i
+    print(f"{sayi}! = {sonuc}")
 
 
+if __name__ == "__main__":
+    # Fonksiyon kullanıcıdan alınan değerle çağrılabilir...
+    faktoriyel_yazdir(int(input("Sayı giriniz: ")))
 
-
-
-
-
-
-
-
-
-
+    # ...ya da değer doğrudan verilebilir.
+    for sayi in range(2, 6):
+        faktoriyel_yazdir(sayi)

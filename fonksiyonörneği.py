@@ -5,6 +5,8 @@ Created on Fri Mar 27 02:00:04 2020
 @author: pervi
 """
 
-print(print(4))
+# print ekrana yazar ama değer döndürmez. Bu yüzden dönüş değeri None olur.
+print(print(4))  # önce 4, sonra None yazar
+
 x = print(12)
-print(x) # değişkenin değeri boş küme oldu
+print(x)  # None

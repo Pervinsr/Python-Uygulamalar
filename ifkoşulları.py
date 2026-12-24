@@ -5,64 +5,17 @@ Created on Fri Mar 27 14:39:01 2020
 @author: pervi
 """
 
+def karsilastir(a, b):
+    """İki sayıyı karşılaştırıp sonucu metin olarak döndürür."""
+    # Koşullar sırayla denenir, ilk doğru olan çalışır.
+    if b > a:
+        return "b, a'dan büyük"
+    elif a == b:
+        return "a ve b eşit"
+    else:
+        return "a, b'den büyük"
 
 
-a = 33
-b = 200
-if b > a:
-  print("b is greater than a")
-  
-print() 
-print() 
-print() 
-print() 
-print("<<<<  >>>>>>>>>>>>> ") 
-    
-
-a = 33
-b = 33
-if b > a:
-  print("b is greater than a")
-elif a == b:
-  print("a and b are equal")
-  
-print() 
-print() 
-print() 
-print() 
-print("<<<<  >>>>>>>>>>>>> ") 
-  
-  
-a = 200
-b = 33
-if b > a:
-  print("b is greater than a")
-elif a == b:
-  print("a and b are equal")
-else:
-  print("a is greater than b") 
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+if __name__ == "__main__":
+    for a, b in [(33, 200), (33, 33), (200, 33)]:
+        print(f"a={a}, b={b}: {karsilastir(a, b)}")

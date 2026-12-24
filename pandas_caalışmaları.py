@@ -5,23 +5,21 @@ Created on Fri Apr 17 13:46:06 2020
 @author: pervi
 """
 
-import pandas as pd #burada pandası çağırıp pd kısaltması ile kullanacağımızı belirtiyoruz
-data = [1,7,3,7,9,10]
-seri = pd.Series(data) #burada elemanları yazıp seriyi tanımlıyoruz
-seri #seriyi yazdırıyoruz
+import pandas as pd
 
+veri = [1, 7, 3, 7, 9, 10]
 
+# Index verilmezse pandas 0'dan başlayan sıra numarası kullanır.
+print(pd.Series(veri))
 
+# Kendi etiketlerimizi verebiliriz. Etiket sayısı veri sayısına eşit olmalı.
+sehirler = ["İstanbul", "Ankara", "İzmir", "Yalova", "Adana", "Diyarbakır"]
+seri = pd.Series(data=veri, index=sehirler)
+print(seri)
+print("Ankara:", seri["Ankara"])
 
-index = ["İstanbul", "Ankara", "İzmir", "Yalova", "Adana", "Diyarbakır"] #Doğru
-index2 = ["İstanbul", "Ankara", "İzmir", "Yalova", "Adana", "Diyarbakır", "Bursa"] #Yalnış
-pd.Series(data = data , index = index)
-
-
-
-
-
-
-
-
-
+# 6 veri için 7 etiket verilirse ValueError oluşur.
+try:
+    pd.Series(data=veri, index=sehirler + ["Bursa"])
+except ValueError as hata:
+    print("Hata:", hata)
